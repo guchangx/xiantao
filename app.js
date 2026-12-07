@@ -834,7 +834,6 @@
         { path: "resources/knowledge-base", title: labels["resources/knowledge-base"] },
         { path: "resources/podcast", title: labels["resources/podcast"] },
         { path: "resources/articles", title: labels["resources/articles"] },
-        { path: "webinars", title: labels.webinars },
         { path: "resources/newsletter", title: labels["resources/newsletter"] }
       ]
     }];
@@ -849,7 +848,6 @@
             ${navItem("admissions/college", ["本科申请", "College Admissions"])}
             ${navItem("team")}
             ${dropdown("resources", resourcesActive, pair("资源页面将依据经核实的仙桃教育资料逐步补充。", "Resource pages will be added as verified XianTao information becomes available."), resourceGroups, "study.jpg")}
-            ${navItem("webinars")}
           </div>
           <div class="mobile-nav-bottom"><div><span>NEW YORK · SHANGHAI</span>${languageButton("lang-switch-mobile")}</div>${routeLink("contact", `${contactLabel()} ${arrow}`, "btn btn-gold")}</div>
         </nav>
