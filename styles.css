@@ -562,6 +562,24 @@ html[lang="en"] .transfer-step h3 { font-family: var(--sans); font-size: 15px; }
 /* Team, Reach, Beliefs */
 .team-intro { display: grid; grid-template-columns: 1fr 320px; gap: 50px; align-items: end; }
 .team-notice, .disclaimer { margin: 0; padding: 18px 22px; border-left: 2px solid var(--emerald); background: var(--cream); color: var(--ink-soft); font-size: 13px; line-height: 1.85; }
+.team-promise { position: relative; overflow: hidden; margin-top: 64px; padding: clamp(30px, 5vw, 58px); border-top: 3px solid var(--gold); background: radial-gradient(ellipse at top right, rgba(228, 199, 142, .08), transparent 280px), var(--navy); color: #faf6ee; }
+.team-promise-heading { position: relative; z-index: 1; display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: start; gap: 24px; }
+.team-promise-number { color: var(--gold-light); font: 400 48px/1 var(--serif-en); font-variant-numeric: lining-nums tabular-nums; }
+.team-promise-heading .eyebrow { color: var(--gold-light); }
+.team-promise-heading h2 { max-width: 860px; margin: 16px 0 0; color: #faf6ee; font: 400 clamp(29px, 3.8vw, 45px)/1.35 var(--serif); letter-spacing: .01em; }
+html[lang="en"] .team-promise-heading h2 { font-size: clamp(32px, 4vw, 49px); line-height: 1.2; letter-spacing: -.015em; }
+.team-promise-intro { position: relative; z-index: 1; max-width: 850px; margin: 26px 0 34px 90px; color: #d7dfe7; font-size: 15px; line-height: 1.95; }
+.team-promise-disciplines { position: relative; z-index: 1; margin-left: 90px; }
+.team-promise-disciplines h3 { margin: 0 0 14px; color: var(--gold-light); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.team-promise-disciplines ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .2); border-bottom: 1px solid rgba(255, 255, 255, .2); list-style: none; }
+.team-promise-disciplines li { display: flex; min-width: 0; min-height: 82px; align-items: center; gap: 12px; padding: 15px 14px; border-right: 1px solid rgba(255, 255, 255, .14); }
+.team-promise-disciplines li:first-child { padding-left: 0; }
+.team-promise-disciplines li:last-child { padding-right: 0; border-right: 0; }
+.team-promise-disciplines li span { flex: 0 0 auto; color: var(--gold-light); font: 400 13px/1 var(--serif-en); font-variant-numeric: lining-nums tabular-nums; }
+.team-promise-disciplines li strong { color: #faf6ee; font-size: 12px; font-weight: 500; line-height: 1.55; }
+html[lang="en"] .team-promise-disciplines li strong { font-size: 11px; }
+.team-promise-commitment { position: relative; z-index: 1; margin: 26px 0 0 90px; padding-left: 16px; border-left: 2px solid var(--gold); color: #faf6ee; font: 400 17px/1.6 var(--serif); }
+html[lang="en"] .team-promise-commitment { font-size: 19px; }
 .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
 .team-role { display: flex; flex-direction: column; padding: 30px 30px 26px; border: 1px solid var(--line); background: var(--surface); transition: border-color .25s, transform .25s, box-shadow .25s; }
 .team-role:nth-child(5) { grid-column: 1 / -1; }
@@ -865,6 +883,20 @@ html[lang="en"] .contact-info h2 { font-size: 36px; line-height: 1.22; letter-sp
   .related-grid a:last-child { border-bottom: 0; }
   .related-grid a i { right: 0; }
   .team-intro { grid-template-columns: 1fr; gap: 20px; }
+  .team-promise { margin-top: 46px; padding: 28px 20px; }
+  .team-promise-heading { grid-template-columns: 38px minmax(0, 1fr); gap: 14px; }
+  .team-promise-number { font-size: 32px; }
+  .team-promise-heading h2 { margin-top: 12px; font-size: clamp(25px, 7vw, 34px); }
+  html[lang="en"] .team-promise-heading h2 { font-size: clamp(27px, 7.3vw, 36px); }
+  .team-promise-intro, .team-promise-disciplines, .team-promise-commitment { margin-left: 0; }
+  .team-promise-intro { margin-top: 22px; margin-bottom: 28px; font-size: 14px; }
+  .team-promise-disciplines ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-promise-disciplines li { min-height: 68px; padding: 12px 9px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+  .team-promise-disciplines li:nth-child(2n) { padding-right: 0; border-right: 0; }
+  .team-promise-disciplines li:nth-child(5) { grid-column: 1 / -1; padding-left: 0; border-bottom: 0; }
+  .team-promise-disciplines li strong, html[lang="en"] .team-promise-disciplines li strong { font-size: 12px; }
+  .team-promise-commitment { margin-top: 22px; font-size: 16px; }
+  html[lang="en"] .team-promise-commitment { font-size: 17px; }
   .team-grid { grid-template-columns: 1fr; }
   .milestone-item { grid-template-columns: 72px 1fr; gap: 12px; }
   .contact-info { padding: 32px; }

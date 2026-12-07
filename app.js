@@ -1021,8 +1021,21 @@
   }
 
   function teamPage() {
+    const teamDisciplines = [
+      pair("升学策略", "Admissions Strategy"),
+      pair("文书", "Essays"),
+      pair("学术规划", "Academic Planning"),
+      pair("签证", "Visa"),
+      pair("家庭服务", "Family Services")
+    ];
     return `${pageHero(pair("仙桃教育顾问团队", "XianTao Counselors"), pair("升学策略、申请材料、学业规划、签证与家庭支持等方向，将围绕学生和家庭的实际需要协同展开。", "Admissions strategy, application materials, academic planning, visas, and family support are coordinated around each student's and family's needs."), translated(labels.team))}
       <section class="page-body"><div class="wrap"><div class="team-intro"><div class="prose">${eyebrow(pair("顾问团队", "OUR COUNSELORS"))}<h2>${pair("专业背景，待核实后呈现。", "Profiles published when verified.")}</h2><p>${pair("顾问姓名、头衔与个人履历目前没有可公开核实的资料，确认后将在此补充。", "Counselor names, titles, and biographies will be added here once verified for publication.")}</p></div><p class="team-notice">${pair("为避免将文档中的示例姓名与履历误作真实资料，本页暂不展示个人档案。", "To avoid presenting illustrative names or biographies from the source document as real, individual profiles are not shown yet.")}</p></div>
+      <section class="team-promise" aria-labelledby="team-promise-title">
+        <div class="team-promise-heading"><span class="team-promise-number" aria-hidden="true">05</span><div>${eyebrow(pair("小团队 · 深度陪伴", "SMALL TEAM · PERSONAL COMMITMENT"))}<h2 id="team-promise-title">${pair("五个人的团队，做的是同一件事：把每个孩子的申请，当成自己家的事来办。", "A team of five, doing one thing: treating every student's application as if it were our own family's.")}</h2></div></div>
+        <p class="team-promise-intro">${pair("我们刻意保持小规模。因为只有小，才能让每位顾问真正记得住学生的名字、成绩单上的那条曲线，以及他在文书里写下的那句话。", "We stay deliberately small. Only a small team can remember a student's name, the curve on that transcript, and the sentence he wrote in his essay.")}</p>
+        <div class="team-promise-disciplines"><h3>${pair("团队由五个方向组成", "Our team covers five disciplines")}</h3><ul>${teamDisciplines.map((discipline, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><strong>${discipline}</strong></li>`).join("")}</ul></div>
+        <p class="team-promise-commitment">${pair("每个家庭从签约到入学，都有固定的人负责。", "Every family has a named advisor from signing to enrollment.")}</p>
+      </section>
       <div class="team-closing">${pair("希望了解仙桃教育的服务方向？欢迎联系我们，沟通学生当前的阶段与需求。", "Want to learn more about XianTao's services? Contact us to discuss the student's current stage and needs.")} ${routeLink("contact", `${pair("联系我们", "Contact us")} <span aria-hidden="true">→</span>`, "text-link-light")}</div></div></section>`;
   }
 
