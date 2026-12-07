@@ -135,6 +135,210 @@
     }
   ];
 
+  const g5G11Schools = `001|菲利普斯埃克塞特学院|Phillips Exeter Academy
+002|菲利普斯学院安多弗分校|Phillips Academy Andover
+003|格罗顿学校|Groton School
+004|圣安德鲁学校（特拉华州）|St. Andrew's School (DE)
+005|圣保罗学校|St. Paul's School
+006|乔特罗斯玛丽霍尔学校|Choate Rosemary Hall
+007|霍奇基斯学校|The Hotchkiss School
+008|劳伦斯维尔学校|The Lawrenceville School
+009|迪尔菲尔德学院|Deerfield Academy
+010|凯特学校|Cate School
+011|塔夫脱学校|The Taft School
+012|卢米斯查菲学校|The Loomis Chaffee School
+013|伍德贝里森林学校|Woodberry Forest School
+014|米德尔塞克斯学校|Middlesex School
+015|米尔顿学院|Milton Academy
+016|主教高中|Episcopal High School
+017|布莱尔学院|Blair Academy
+018|康科德学院|Concord Academy
+019|希尔学校（宾夕法尼亚州）|The Hill School (PA)
+020|波特女子学校|Miss Porter's School
+021|默瑟斯堡学院|Mercersburg Academy
+022|佩迪学校|The Peddie School
+023|克兰布鲁克学校|Cranbrook Schools
+024|撒切尔学校|The Thacher School
+025|印第安斯普林斯学校|Indian Springs School
+026|湖林学院|Lake Forest Academy
+027|北菲尔德芒特赫蒙学校（NMH）|Northfield Mount Hermon (NMH)
+028|弗雷德里克·冈恩学校|The Frederick Gunn School
+029|库尔弗学院|Culver Academies
+030|马德拉学校|The Madeira School
+031|圣马克学校|St. Mark's School
+032|圣斯蒂芬圣公会学校（德克萨斯州）|St. Stephen's Episcopal School (TX)
+033|肯特学校（康涅狄格州）|Kent School (CT)
+034|萨菲尔德学院|Suffield Academy
+035|庞弗雷特学校|Pomfret School
+036|伯克希尔学校|Berkshire School
+037|伍德赛德修道院学校|Woodside Priory School
+038|亚太国际学校|Asia Pacific International School
+039|韦伯学校（加利福尼亚州）|The Webb Schools (CA)
+040|麦卡利学校|McCallie School
+041|因特洛肯艺术学院|Interlochen Arts Academy
+042|俄勒冈圣公会学校|Oregon Episcopal School
+043|威斯敏斯特学校|Westminster School
+044|圣安德鲁学校（佛罗里达州）|St. Andrew's School (FL)
+045|圣詹姆斯学校|Saint James School
+046|布鲁克斯学校|Brooks School
+047|伍德兰兹圣心学院|Woodlands Academy Of The Sacred Heart
+048|普特尼学校|The Putney School
+049|乔治敦预备学校|Georgetown Preparatory School
+050|米德兰学校|Midland School
+051|圣卡塔利娜学校|Santa Catalina School
+052|基督学校|Christ School
+053|韦斯托弗学校|Westover School
+054|佛得谷学校|Verde Valley School
+055|索尔兹伯里学校|Salisbury School
+056|艾文老农场学校|Avon Old Farms School
+057|西储学院|Western Reserve Academy
+058|威利斯顿北安普顿学校|Williston Northampton School
+059|圣乔治学校（罗德岛州）|St. George's School (RI)
+060|基斯基学校|The Kiski School
+061|太阳谷社区学校|Sun Valley Community School
+062|戈弗纳学院|The Governor's Academy
+063|河滨预备学院|Riverside Preparatory Academy
+064|桑迪赛德学院|Shady Side Academy
+065|艾玛·威拉德学校|Emma Willard School
+066|蓝岭学校|Blue Ridge School
+067|圣玛丽学校（北卡罗来纳州）|Saint Mary's School (NC)
+068|托马斯·杰斐逊学校|Thomas Jefferson School
+069|霍尔德内斯学校|Holderness School
+070|TMI 圣公会学校|TMI Episcopal
+071|加里森森林学校|Garrison Forest School
+072|埃塞尔·沃克学校|The Ethel Walker School
+073|维拉诺瓦预备学校|Villanova Preparatory School
+074|韦兰学院|Wayland Academy
+075|伊奥拉尼学校|Iolani School
+076|史蒂文森学校|Stevenson School
+077|福克斯克罗夫特学校|Foxcroft School
+078|斯托姆国王学校|The Storm King School
+079|金博尔联合学院|Kimball Union Academy
+080|乔治学校|George School
+081|圣蒂莫西学校|St. Timothy's School
+082|蒙特维德学院|Montverde Academy
+083|塔博尔学院|Tabor Academy
+084|塞勒姆学院|Salem Academy
+085|阿什维尔学校|Asheville School
+086|林登霍尔女子学校|Linden Hall School for Girls
+087|彭宁顿学校|The Pennington School
+088|教堂农场学校|Church Farm School
+089|剑桥韦斯顿学校|The Cambridge School Of Weston
+090|斯通利-伯纳姆学校|Stoneleigh-Burnham School
+091|都柏林学校|Dublin School
+092|哈克利学校|Hackley School
+093|马斯特斯学校|The Masters School
+094|圣约翰西北学院|St. John's Northwestern Academy
+095|IMG学院|IMG Academy
+096|奥德菲尔兹学校|Oldfields School
+097|基督城学校|Christchurch School
+098|拉本加普-纳科奇学校|Rabun Gap-Nacoochee School
+099|格里尔学校|Grier School
+100|查塔姆霍尔学校|Chatham Hall
+101|斯卡特古德友谊学校|Scattergood Friends School
+102|艾迪怀尔德艺术学院|Idyllwild Arts Academy
+103|瓦萨奇学院|Wasatch Academy
+104|圣托马斯莫尔学校|St. Thomas More School
+105|米尔布鲁克学校|Millbrook School
+106|威尔布里厄姆与蒙森学院|Wilbraham & Monson Academy
+107|西北学校|The Northwest School
+108|朴茨茅斯修道院学校|Portsmouth Abbey School
+109|库欣学院|Cushing Academy
+110|列克星敦基督教学院|Lexington Christian Academy
+111|布鲁克希尔学校|The Brook Hill School
+112|罗斯学校|Ross School
+113|达纳霍尔学校|Dana Hall School
+114|三一珀林学校|Trinity-Pawling School
+115|劳伦斯学院|Lawrence Academy
+116|南肯特学校|South Kent School
+117|德尔菲学校|Delphian School
+118|布克斯顿学校|Buxton School
+119|科罗拉多方廷谷学校|Fountain Valley School Of Colorado
+120|新汉普顿学校|New Hampton School
+121|奥海谷学校|Ojai Valley School
+122|坎特伯雷学校|Canterbury School
+123|普林斯顿胡恩学校|The Hun School Of Princeton
+124|伍斯特学院|Worcester Academy
+125|拉卢米埃尔学校|La Lumiere School
+126|贝森特山学校|Besant Hill School
+127|肯茨山学校|Kents Hill School
+128|伍德霍尔学校|The Woodhall School
+129|切希尔学院|Cheshire Academy
+130|斯图尔特·霍尔学校|Stuart Hall School
+131|教堂山昌西霍尔学校|Chapel Hill-Chauncy Hall School
+132|佛蒙特学院|Vermont Academy
+133|胡桃山艺术学校|Walnut Hill School For The Arts
+134|大河学院|Grand River Academy
+135|达罗学校|Darrow School
+136|科罗拉多落基山学校|Colorado Rocky Mountain School
+137|里弗斯通国际学校|Riverstone International School
+138|圣多梅尼科学校|San Domenico School
+139|达尔林顿学校|Darlington School
+140|普罗克特学院|Proctor Academy
+141|阿尔伯马尔米勒学校|Miller School Of Albemarle
+142|诺斯伍德学校|Northwood School
+143|布鲁斯特学院|Brewster Academy
+144|斯廷博特山学校|Steamboat Mountain School
+145|邓恩学校|Dunn School
+146|陆海军学院|Army and Navy Academy
+147|布法罗女子学院|Buffalo Seminary
+148|普林西皮亚学校|Principia School
+149|怀俄明学院|Wyoming Seminary
+150|马维尔伍德学校|Marvelwood School
+151|夏威夷预备学院|Hawai'i Preparatory Academy
+152|珀基奥门学校|Perkiomen School
+153|索尔伯里学校|Solebury School
+154|橡树山学院|Oak Hill Academy
+155|古尔德学院|Gould Academy
+156|韦斯特敦学校|Westtown School
+157|福曼学校|Forman School
+158|贝勒学校|Baylor School
+159|菲尔普斯学校|The Phelps School
+160|圣安妮贝尔菲尔德学校|St. Anne's-Belfield School
+161|希伯伦学院|Hebron Academy
+162|韦伯学校（田纳西州）|The Webb School (TN)
+163|圣玛丽学校（俄勒冈州）|St. Mary's School (OR)
+164|温彻登学校|The Winchendon School
+165|海德学校（缅因州）|Hyde School (ME)
+166|哈格雷夫军事学院|Hargrave Military Academy
+167|苏比亚科学院|Subiaco Academy
+168|福克联合军事学院|Fork Union Military Academy
+169|北十字学校|North Cross School
+170|里奥丹大主教高中|Archbishop Riordan High School
+171|法拉格特海军学院|Admiral Farragut Academy
+172|沙特克-圣玛丽学校|Shattuck-St. Mary's School
+173|林斯利学校|The Linsly School
+174|塔卢拉瀑布学校|Tallulah Falls School
+175|玛丽安纳波利斯预科学校|Marianapolis Preparatory School
+176|菲什伯恩军事学校|Fishburne Military School
+177|蒂尔顿学校|Tilton School
+178|约翰·巴普斯特纪念高中|John Bapst Memorial High School
+179|圣约翰斯伯里学院|St. Johnsbury Academy
+180|马里兰男子拉丁学校|Boys' Latin School of Maryland
+181|北亚尔莫思学院|North Yarmouth Academy
+182|阿普尔怀尔德学校|Applewild School
+183|卡迪根山学校|Cardigan Mountain School
+184|科特学校|Cotter Schools
+185|费伊学校|Fay School
+186|福克斯克罗夫特学院|Foxcroft Academy
+187|希尔赛德学校|Hillside School
+188|印第安山学校|Indian Mountain School
+189|地标学校|Landmark School
+190|梅普尔布鲁克学校|Maplebrook School
+191|芒特学院|Mount Academy
+192|北郡学校|North Country School
+193|雷克托里学校|Rectory School
+194|拉姆齐霍尔学校|Rumsey Hall School
+195|圣托马斯合唱学校|St. Thomas Choir School
+196|比门特学校|The Bement School
+197|费森登学校|The Fessenden School
+198|高尔学校|The Gow School
+199|国王学院（田纳西州）|The King's Academy (TN)
+200|华盛顿学院|Washington Academy`.split("\n").map((line) => {
+    const [rank, zh, en] = line.split("|");
+    return { rank, zh, en };
+  });
+
   // Chapter 4: Why Choose Us
   const reasons = [
     [
@@ -627,6 +831,25 @@
       <div class="wrap related-services"><div class="related-heading"><div>${eyebrow(pair("其他服务", "MORE SERVICES"))}<h2>${pair("继续了解其他服务模块", "Explore other services")}</h2></div>${routeLink("services", `${pair("全部服务", "All services")} <span aria-hidden="true">→</span>`, "text-link")}</div><div class="related-grid">${related.map((item) => `<a href="${pathHref(item.path)}"><span>${item.number} / ${translated(item.tag)}</span><strong>${translated(item.title)}</strong><i aria-hidden="true">↗</i></a>`).join("")}</div></div></section>`;
   }
 
+  function g5G11Page() {
+    return `${pageHero(translated(labels["admissions/g5-g11"]), pair("为 G5–G11 阶段家庭提供寄宿中学申请介绍，并按所提供的顺序整理学校名单。", "Boarding school admissions guidance for G5–G11 families, with a directory displayed in the supplied order."), translated(labels.services), "services")}
+      <section class="page-body g5-g11-page"><div class="wrap">
+        <div class="page-two-col g5-g11-intro">
+          <article class="prose">${eyebrow(pair("中学与寄宿学校", "SECONDARY & BOARDING"))}<h2>${pair("寄宿中学申请", "Boarding School Admissions.")}</h2><p>${pair("低龄留学不只是选一所学校，而是选一个让孩子安全成长的环境。我们从孩子的性格、学术基础与家庭期待出发，梳理目标院校的招生偏好与寄宿生活形态，再落到申请节奏、面试准备与监护人安排。", "Early-stage study abroad is not just about picking a school — it is about choosing an environment where a child can grow safely. We start from the student's temperament, academic foundation, and family expectations, map them against each school's admission preferences and residential life, and then build the application timeline, interview preparation, and guardianship arrangements.")}</p></article>
+          <aside class="page-aside g5-g11-aside"><span class="aside-kicker">${pair("G5–G11 申请", "G5–G11 ADMISSIONS")}</span><h3>${pair("从适配度出发，逐步规划。", "Plan from the student's fit.")}</h3><p>${pair("结合学生特点与家庭期待，进一步沟通适合的学校和申请准备。", "Discuss school fit and application preparation around each student's needs and family expectations.")}</p>${routeLink("contact", `${contactLabel()} ${arrow}`, "btn btn-dark")}</aside>
+        </div>
+        <section class="school-directory" aria-labelledby="school-directory-title">
+          <div class="school-directory-heading"><div>${eyebrow(pair("学校目录", "SCHOOL DIRECTORY"))}<h2 id="school-directory-title">${pair("美国寄宿学校排名", "U.S. Boarding School Rankings")}</h2><p>${pair("按提供名单中的顺序展示，校名保留中文与英文，向下滚动即可浏览全部学校。", "Schools are listed in the supplied order with Chinese and English names. Scroll down to browse the full directory.")}</p></div><div class="school-total"><strong>200</strong><span>${pair("所学校", "SCHOOLS")}</span></div></div>
+          <div class="school-directory-toolbar">
+            <label class="school-search" for="school-search"><span>${pair("搜索学校", "SEARCH SCHOOLS")}</span><input id="school-search" type="search" autocomplete="off" placeholder="${pair("输入中文或英文校名", "Search by Chinese or English name")}" aria-controls="school-ranking-list"></label>
+            <p class="school-results-count" id="school-results-count" aria-live="polite"></p>
+          </div>
+          <ol class="school-ranking-list" id="school-ranking-list" aria-label="${pair("寄宿学校名单", "Boarding school list")}"></ol>
+          <p class="school-directory-note">${pair("说明：本名单按您提供的 200 所学校及顺序展示；排名来源、年份与方法尚未独立核实，申请年级和招生信息请以学校官网为准。", "Note: This directory displays the 200 schools in the order provided. The ranking source, year, and methodology have not been independently verified; confirm entry grades and admissions details with each school's official website.")}</p>
+        </section>
+      </div></section>`;
+  }
+
   function teamPage() {
     return `${pageHero(pair("仙桃教育顾问团队", "XianTao Counselors"), pair("升学策略、申请材料、学业规划、签证与家庭支持等方向，将围绕学生和家庭的实际需要协同展开。", "Admissions strategy, application materials, academic planning, visas, and family support are coordinated around each student's and family's needs."), translated(labels.team))}
       <section class="page-body"><div class="wrap"><div class="team-intro"><div class="prose">${eyebrow(pair("顾问团队", "OUR COUNSELORS"))}<h2>${pair("专业背景，待核实后呈现。", "Profiles published when verified.")}</h2><p>${pair("顾问姓名、头衔与个人履历目前没有可公开核实的资料，确认后将在此补充。", "Counselor names, titles, and biographies will be added here once verified for publication.")}</p></div><p class="team-notice">${pair("为避免将文档中的示例姓名与履历误作真实资料，本页暂不展示个人档案。", "To avoid presenting illustrative names or biographies from the source document as real, individual profiles are not shown yet.")}</p></div>
@@ -780,6 +1003,48 @@
     }
   }
 
+  function setupG5G11Directory() {
+    const list = document.querySelector("#school-ranking-list");
+    const search = document.querySelector("#school-search");
+    const count = document.querySelector("#school-results-count");
+    if (!list || !search || !count) return;
+
+    const updateDirectory = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      const results = g5G11Schools.filter((school) =>
+        `${school.zh} ${school.en}`.toLocaleLowerCase().includes(query)
+      );
+      list.replaceChildren();
+
+      results.forEach((school) => {
+        const item = document.createElement("li");
+        item.className = "school-ranking-item";
+        const rank = document.createElement("span");
+        rank.className = "school-ranking-number";
+        rank.textContent = school.rank;
+        const name = document.createElement("span");
+        name.className = "school-ranking-name";
+        name.textContent = language === "zh" ? `${school.zh}（${school.en}）` : school.en;
+        item.append(rank, name);
+        list.append(item);
+      });
+
+      if (results.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "school-no-results";
+        empty.textContent = pair("没有找到匹配的学校，请尝试其他关键词。", "No schools match that search. Try another keyword.");
+        list.append(empty);
+      }
+
+      count.textContent = query
+        ? pair(`找到 ${results.length} 所学校`, `${results.length} schools found`)
+        : pair(`共 ${results.length} 所学校`, `${results.length} schools`);
+    };
+
+    search.addEventListener("input", updateDirectory);
+    updateDirectory();
+  }
+
   function setupContactForm() {
     const form = document.querySelector("#contact-form");
     if (!form) return;
@@ -920,7 +1185,8 @@
     const service = serviceFor(path);
     const pages = {
       "": homePage, about: aboutPage, services: servicesPage, teams: teamsPage, team: teamPage,
-      "our-reach": reachPage, beliefs: beliefsPage, faq: faqPage, contact: contactPage
+      "our-reach": reachPage, beliefs: beliefsPage, faq: faqPage, contact: contactPage,
+      "admissions/g5-g11": g5G11Page
     };
     const knownPage = Object.prototype.hasOwnProperty.call(pages, path);
     const content = knownPage ? pages[path]() : service ? detailPage(service) : emptyPage(path);
@@ -958,6 +1224,7 @@
       const dropdown = expanded && expanded.closest(".nav-dropdown");
       if (!keyboardNavigation || !dropdown || !dropdown.contains(document.activeElement)) setDropdown(null);
     });
+    setupG5G11Directory();
     setupContactForm();
   }
 

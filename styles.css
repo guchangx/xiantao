@@ -491,6 +491,29 @@ html[lang="en"] .page-aside h3 { font-size: 26px; line-height: 1.25; }
 .point-number { color: var(--gold-ink); font: 500 22px/1.2 var(--serif-en); font-variant-numeric: lining-nums tabular-nums; }
 .detail-point h3 { margin: 0 0 8px; color: var(--navy); font: 500 20px/1.4 var(--serif); }
 .detail-point p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.85; }
+.g5-g11-intro .prose > p { max-width: 760px; }
+.g5-g11-aside { border-top: 2px solid var(--gold); }
+.g5-g11-aside h3 { margin-top: 16px; }
+.school-directory { margin-top: 100px; padding-top: 52px; border-top: 1px solid var(--line-strong); }
+.school-directory-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 34px; }
+.school-directory-heading h2 { margin: 16px 0 12px; color: var(--navy); font: 400 clamp(30px, 3.2vw, 42px)/1.3 var(--serif); letter-spacing: .02em; }
+html[lang="en"] .school-directory-heading h2 { font-size: clamp(36px, 3.8vw, 50px); line-height: 1.15; letter-spacing: -.015em; }
+.school-directory-heading p { max-width: 660px; margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.85; }
+.school-total { display: flex; min-width: 140px; min-height: 112px; flex: 0 0 auto; flex-direction: column; justify-content: center; padding: 18px 22px; border: 1px solid rgba(228, 199, 142, .35); background: var(--navy); color: var(--gold-light); }
+.school-total strong { font: 400 40px/1 var(--serif-en); font-variant-numeric: lining-nums tabular-nums; }
+.school-total span { margin-top: 9px; color: #d7dfe7; font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+.school-directory-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+.school-search { display: grid; width: min(100%, 520px); gap: 8px; }
+.school-search > span { color: var(--gold-ink); font-size: 9.5px; font-weight: 700; letter-spacing: .15em; }
+.school-search input { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--surface); color: var(--ink); font: 400 14px var(--sans); }
+.school-search input:focus { border-color: var(--emerald); outline: 2px solid rgba(26, 54, 48, .2); outline-offset: 0; }
+.school-results-count { margin: 0 0 2px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.school-ranking-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); list-style: none; }
+.school-ranking-item { display: grid; min-width: 0; min-height: 62px; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 14px; padding: 11px 4px; border-bottom: 1px solid var(--line); }
+.school-ranking-number { color: var(--gold-ink); font: 500 15px/1.2 var(--serif-en); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .04em; }
+.school-ranking-name { color: var(--navy); font-size: 13px; font-weight: 500; line-height: 1.65; overflow-wrap: anywhere; }
+.school-no-results { grid-column: 1 / -1; padding: 26px 4px; color: var(--muted); font-size: 13.5px; }
+.school-directory-note { margin: 28px 0 0; padding: 17px 20px; border-left: 2px solid var(--gold); background: var(--cream); color: var(--muted); font-size: 12px; line-height: 1.85; }
 .detail-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; margin-top: 100px; }
 .detail-faq h2 { margin: 16px 0 18px; color: var(--navy); font: 400 32px/1.4 var(--serif); }
 .related-services { margin-top: 100px; }
@@ -778,6 +801,12 @@ html[lang="en"] .contact-info h2 { font-size: 36px; line-height: 1.22; letter-sp
   .page-body { padding: 65px 0 85px; }
   .page-aside { max-width: 600px; }
   .related-services { margin-top: 70px; }
+  .school-directory { margin-top: 72px; padding-top: 38px; }
+  .school-directory-heading { align-items: flex-start; flex-direction: column; gap: 22px; }
+  .school-total { min-height: 92px; }
+  .school-directory-toolbar { align-items: stretch; flex-direction: column; gap: 13px; }
+  .school-results-count { white-space: normal; }
+  .school-ranking-list { grid-template-columns: 1fr; }
   .detail-faq { margin-top: 70px; }
   .related-grid { grid-template-columns: 1fr; }
   .related-grid a, .related-grid a + a { padding: 20px 40px 20px 0; border-right: 0; border-bottom: 1px solid var(--line); }
