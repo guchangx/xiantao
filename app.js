@@ -768,7 +768,6 @@
     const isPathOrChild = (root) => path === root || path.startsWith(`${root}/`);
     const aboutActive = ["about", "teams", "team", "tutors", "staff", "our-reach", "beliefs", "faq", "careers", "contact"].some(isPathOrChild) && !isPathOrChild("team");
     const servicesActive = ["services", "admissions"].some(isPathOrChild) && !isPathOrChild("admissions/college");
-    const resourcesActive = ["resources", "webinars"].some(isPathOrChild) && !isPathOrChild("webinars");
     const dropdown = (key, active, description, groups, image) => `<div class="nav-dropdown nav-item" data-dropdown="${key}"${active ? ' data-active="true"' : ""}>
       <div class="nav-parent-row">${navItem(key)}<button class="nav-expander" type="button" data-dropdown-toggle="${key}" aria-controls="nav-panel-${key}" aria-expanded="false" aria-label="${pair(`展开${labels[key][0]}菜单`, `Open ${labels[key][1]} menu`)}"><span class="chevron" aria-hidden="true"></span></button></div>
       <div class="mega-menu" id="nav-panel-${key}" hidden><div class="wrap mega-inner">
@@ -827,16 +826,6 @@
         ]
       }
     ];
-    const resourceGroups = [{
-      title: ["仙桃教育资源", "XIANTAO RESOURCES"],
-      entries: [
-        { path: "resources", title: ["全部资源", "Explore All Resources"] },
-        { path: "resources/knowledge-base", title: labels["resources/knowledge-base"] },
-        { path: "resources/podcast", title: labels["resources/podcast"] },
-        { path: "resources/articles", title: labels["resources/articles"] },
-        { path: "resources/newsletter", title: labels["resources/newsletter"] }
-      ]
-    }];
     return `<div class="utility-bar"><div class="wrap utility-inner"><span>${pair("纽约 · 上海双总部教育规划与升学咨询机构", "A NEW YORK AND SHANGHAI-BASED EDUCATIONAL PLANNING AND ADMISSIONS CONSULTANCY")}</span><span class="utility-right">${pair("桃李赴山海，穗熟自成光", "Xpand horizons, Transform futures")}</span></div></div>
       <header class="site-header${menuOpen ? " menu-open" : ""}" id="site-header"><div class="wrap nav-bar">
         <a class="brand" href="#/" aria-label="${pair("仙桃教育首页", "XianTao homepage")}">${brand()}</a>
@@ -847,7 +836,6 @@
             ${dropdown("services", servicesActive, pair("覆盖中学、本科与研究生申请，并提供奖学金、签证及录取后的延伸支持。", "Explore admissions support for secondary school, college, and graduate study, alongside funding, visa, and post-arrival services."), serviceGroups, "campus.jpg")}
             ${navItem("admissions/college", ["本科申请", "College Admissions"])}
             ${navItem("team")}
-            ${dropdown("resources", resourcesActive, pair("资源页面将依据经核实的仙桃教育资料逐步补充。", "Resource pages will be added as verified XianTao information becomes available."), resourceGroups, "study.jpg")}
           </div>
           <div class="mobile-nav-bottom"><div><span>NEW YORK · SHANGHAI</span>${languageButton("lang-switch-mobile")}</div>${routeLink("contact", `${contactLabel()} ${arrow}`, "btn btn-gold")}</div>
         </nav>
