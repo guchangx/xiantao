@@ -65,6 +65,9 @@
     `<a class="${className}" href="${pathHref(path)}">${label}</a>`;
   const eyebrow = (label) => `<span class="eyebrow">${label}</span>`;
   const contactLabel = () => pair("预约咨询", "Book a Consultation");
+  const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
 
   // Chapter 5: Our Services (5 core modules from XianTao_Website_中英双语.docx)
   const services = [
@@ -131,6 +134,115 @@
       intro: [
         "录取只是开始。针对已在美国就读的学生，我们提供实习机会对接、房产与投资咨询，让家长在万里之外也能放心。",
         "Admission is only the beginning. For students already in the U.S., we connect internship opportunities and advise on real estate and investment — so parents can feel confident from ten thousand miles away."
+      ]
+    }
+  ];
+
+  const collegeSchoolDirectory = [
+    {
+      title: ["服务过的国内学生就读高中", "HIGH SCHOOLS ATTENDED BY STUDENTS IN CHINA"],
+      groups: [
+        { title: ["上海", "Shanghai"], schools: ["上海美国学校", "上海中学", "上中国际", "上海包玉刚", "WLSA", "上海平和", "上外附中", "复旦附中", "交大附中", "华二", "华二国际部", "七宝德怀特", "耀中", "耀华", "上海世外", "上海领科", "延安中学", "UWC常熟", "上海星河湾", "上海光剑", "Concordia", "德威", "英国学校"] },
+        { title: ["杭州", "Hangzhou"], schools: ["杭州外国语", "杭州学军中学"] },
+        { title: ["宁波", "Ningbo"], schools: ["宁波镇海", "宁波效实"] },
+        { title: ["无锡", "Wuxi"], schools: ["无锡一中", "无锡天一"] },
+        { title: ["深圳", "Shenzhen"], schools: ["深国交", "深圳梅沙书院", "深圳中学"] },
+        { title: ["北京", "Beijing"], schools: ["人大附中", "北京四中", "北京101中学", "北师大实验", "北师大二实验"] },
+        { title: ["南京", "Nanjing"], schools: ["南京外国语", "南京外国语国际部", "南京金陵中学国际部"] },
+        { title: ["常州", "Changzhou"], schools: ["常州高级中学"] },
+        { title: ["苏州", "Suzhou"], schools: ["苏州外国语", "苏州中学国际部"] }
+      ]
+    },
+    {
+      title: ["服务过的境外中国学生就读高中", "HIGH SCHOOLS ATTENDED BY STUDENTS ABROAD"],
+      groups: [
+        { title: ["美国、加拿大、澳大利亚", "UNITED STATES, CANADA & AUSTRALIA"], schools: ["Phillips Academy Andover", "Phillips Exeter Academy", "St. Paul's School", "The Lawrenceville School", "Groton School", "Milton Academy", "Deerfield Academy", "The Hotchkiss School", "Choate Rosemary Hall", "The Hockaday School", "Concord Academy", "The Taft School", "Cate School", "Peddie School", "Episcopal High School", "The Webb School", "Brooks School", "Blair Academy", "The Masters School", "Emma Willard School", "The Madeira School", "Cranbrook School", "The Hill School", "Northfield Mount Hermon School", "Western Reserve Academy", "Mercersburg Academy", "Miss Porter's School", "Stevenson School", "Indian Springs School", "Asheville School", "Tabor Academy", "Kent School", "St. Stephen's Episcopal School", "Woodside Priory School", "Oregon Episcopal School", "Westtown School", "The Athenian School", "Dana Hall School", "Portsmouth Abbey School", "George School", "Lake Forest Academy", "The Hun School of Princeton", "The Stony Brook School", "Miss Hall's School", "Saint John's Preparatory School", "Cushing Academy", "Foxcroft School", "Culver Academies", "Fountain Valley School of Colorado", "Grier School", "Trinity-Pawling School", "Avon Old Farms School", "Annie Wright School", "The Pennington School", "Wyoming Seminary College Prep School", "Worcester Academy", "Germantown Friends School", "Friends' Central School", "The Pingry School", "Baldwin school", "The Agnes Irwin School", "The Knox School", "St. Croix High School", "Washington Academy", "Norwich Free", "boston university academy", "westover school"] },
+        { title: ["公立高中", "PUBLIC HIGH SCHOOLS"], schools: [["加州公立高中", "California Public High Schools"], ["西雅图公立高中", "Seattle Public High Schools"], ["麻省公立高中", "Massachusetts Public High Schools"], ["宾州公立高中", "Pennsylvania Public High Schools"], ["温哥华公立高中", "Vancouver Public High Schools"], ["多伦多公立高中", "Toronto Public High Schools"], ["墨尔本公立高中", "Melbourne Public High Schools"]] },
+        { title: ["英国", "UNITED KINGDOM"], schools: ["Harrow School", "Charterhouse School", "Shrewsbury School", "Brighton College", "Eton College", "Cheltenham Ladies’ College", "St. Paul’s School", "Bradfield College", "Bedford School", "Downe House", "Queen Anne’s School", "Abbey DLD", "Badminton School", "Ashfold School", "Abbotsholme School", "Repton School", "Canford School", "Wycliffe College", "Winchester College", "Haileybury", "Queenswood", "Benenden School", "Dulwich College"] },
+        { title: ["新加坡", "SINGAPORE"], schools: [["新加坡华侨中学", "Hwa Chong Institution"], ["StamfordAmerican International School", "Stamford American International School"], ["UWC South East Asia", "UWC South East Asia"]] },
+        { title: ["中国香港", "HONG KONG"], schools: ["HKIS（香港国际学校）", "香港美国学校", "弘立书院", "耀中国际", "UWC香港"] },
+        { title: ["其他", "OTHER"], schools: [["柬埔寨：金边国际学校", "Cambodia: International School of Phnom Penh"], ["UWC校区：英国、波黑、新加坡、中国香港、荷兰、德国", "UWC campuses: United Kingdom, Bosnia and Herzegovina, Singapore, Hong Kong, the Netherlands, and Germany"]] }
+      ]
+    }
+  ];
+
+  const graduateUniversityDirectory = [
+    {
+      title: ["服务过的国内学生就读大学", "UNIVERSITIES ATTENDED BY STUDENTS IN CHINA"],
+      groups: [{
+        title: ["中国", "CHINA"],
+        schools: [
+          ["清华大学", "清华大学"], ["北京大学", "北京大学"], ["北京航空航天大学", "北京航空航天大学"],
+          ["北京邮电大学", "北京邮电大学"], ["北京语言大学", "北京语言大学"], ["北京理工大学", "北京理工大学"],
+          ["上海交通大学", "上海交通大学"], ["复旦大学", "复旦大学"], ["同济大学", "同济大学"],
+          ["上海财经大学", "上海财经大学"], ["华东师范大学", "华东师范大学"], ["上海外国语大学", "上海外国语大学"],
+          ["东华大学", "东华大学"], ["华东理工大学", "华东理工大学"], ["上海大学", "上海大学"],
+          ["上海对外经贸大学", "上海对外经贸大学"], ["上海海洋大学", "上海海洋大学"], ["上海海事大学", "上海海事大学"],
+          ["上海理工大学", "上海理工大学"], ["华东政法大学", "华东政法大学"], ["上海政法大学", "上海政法大学"],
+          ["南京大学", "南京大学"], ["南京邮电大学", "南京邮电大学"], ["东南大学", "东南大学"],
+          ["江南大学", "江南大学"], ["厦门大学", "厦门大学"], ["东北财经大学", "东北财经大学"],
+          ["大连理工大学", "大连理工大学"], ["宁波诺丁汉大学", "宁波诺丁汉大学"], ["温州肯恩大学", "温州肯恩大学"],
+          ["苏州大学", "苏州大学"]
+        ]
+      }]
+    },
+    {
+      title: ["服务过的境外中国学生就读大学", "UNIVERSITIES ATTENDED BY STUDENTS ABROAD"],
+      groups: [
+        {
+          title: ["美国", "UNITED STATES"],
+          schools: [
+            ["哥伦比亚大学", "Columbia University"], ["宾夕法尼亚大学", "University of Pennsylvania"],
+            ["耶鲁大学", "Yale University"], ["约翰霍普金斯大学", "Johns Hopkins University"],
+            ["杜克大学", "Duke University"], ["芝加哥大学", "University of Chicago"],
+            ["纽约大学", "New York University"], ["罗彻斯特大学", "University of Rochester"],
+            ["里海大学", "Lehigh University"], ["密歇根大学安娜堡分校", "University of Michigan–Ann Arbor"],
+            ["波士顿学院", "Boston College"], ["波士顿大学", "Boston University"],
+            ["FordhamUniversity", "Fordham University"], ["伊利诺伊大学香槟分校", "University of Illinois Urbana-Champaign"],
+            ["罗格斯大学", "Rutgers University"], ["UCBerkeley", "UC Berkeley"], ["UCLA", "UCLA"],
+            ["UCSD", "UC San Diego"], ["UCSB", "UC Santa Barbara"], ["UCDavis", "UC Davis"],
+            ["UCIrvine", "UC Irvine"], ["UCSanta Cruz", "UC Santa Cruz"], ["南加州大学", "University of Southern California"],
+            ["Pepperdine University", "Pepperdine University"], ["埃默里大学", "Emory University"],
+            ["密歇根州立大学", "Michigan State University"], ["俄亥俄州立大学", "The Ohio State University"],
+            ["凯斯西储大学", "Case Western Reserve University"], ["迈阿密大学牛津分校", "Miami University"],
+            ["ClaremontMcKennaCollege", "Claremont McKenna College"], ["PomonaCollege", "Pomona College"],
+            ["Lafayette College", "Lafayette College"], ["Wellesley College", "Wellesley College"],
+            ["Barnard College", "Barnard College"], ["曼荷莲学院", "Mount Holyoke College"],
+            ["旧金山大学", "University of San Francisco"], ["圣克拉拉大学", "Santa Clara University"],
+            ["圣何塞州立大学", "San José State University"], ["圣地亚哥州立大学", "San Diego State University"],
+            ["德州大学奥斯汀分校", "The University of Texas at Austin"], ["德州农工大学", "Texas A&M University"],
+            ["乔治华盛顿大学", "George Washington University"], ["西雅图社区学院", "Seattle Community College"],
+            ["Foothill-DeAnza", "Foothill–De Anza"], ["Santa Monica College", "Santa Monica College"],
+            ["San Antonio College", "San Antonio College"]
+          ]
+        },
+        {
+          title: ["加拿大", "CANADA"],
+          schools: [
+            ["UBC（英属哥伦比亚大学）", "The University of British Columbia"], ["多伦多大学", "University of Toronto"],
+            ["西蒙菲莎大学", "Simon Fraser University"], ["麦吉尔大学", "McGill University"],
+            ["阿尔伯塔大学", "University of Alberta"]
+          ]
+        },
+        {
+          title: ["英国", "UNITED KINGDOM"],
+          schools: [
+            ["剑桥大学", "University of Cambridge"], ["牛津大学", "University of Oxford"],
+            ["帝国理工学院", "Imperial College London"], ["UCL", "UCL"],
+            ["曼彻斯特大学", "The University of Manchester"], ["爱丁堡大学", "The University of Edinburgh"],
+            ["华威大学", "The University of Warwick"]
+          ]
+        },
+        {
+          title: ["港澳新", "HONG KONG, MACAU & SINGAPORE"],
+          schools: [
+            ["香港大学", "The University of Hong Kong"], ["香港科技大学", "The Hong Kong University of Science and Technology"],
+            ["香港中文大学", "The Chinese University of Hong Kong"], ["香港城市大学", "City University of Hong Kong"],
+            ["香港理工大学", "The Hong Kong Polytechnic University"], ["香港浸会大学", "Hong Kong Baptist University"],
+            ["澳门大学", "University of Macau"], ["澳门科技大学", "Macau University of Science and Technology"],
+            ["新加坡国立大学", "National University of Singapore"], ["南洋理工大学", "Nanyang Technological University"]
+          ]
+        }
       ]
     }
   ];
@@ -824,9 +936,19 @@
   function detailPage(service) {
     const related = services.filter((item) => item.path !== service.path).slice(0, 3);
     const detailFaqs = service.path.startsWith("admissions/") ? [faqs[3], faqs[0]] : [faqs[0], faqs[2]];
+    const servedSchools = service.path === "admissions/college" ? `<section class="college-school-directory wrap" aria-labelledby="college-school-directory-title">
+      <div class="college-school-directory-heading">${eyebrow(pair("学生就读高中", "STUDENT HIGH SCHOOLS"))}<h2 id="college-school-directory-title">${pair("服务过的学生就读高中", "High Schools Attended by Students We Have Served")}</h2><p>${pair("以下学校按学生就读地区分类整理，名称保留原文。", "Schools are grouped by the students' reported locations; names are kept as provided.")}</p></div>
+      ${collegeSchoolDirectory.map((section, index) => `<section class="college-school-section"><div class="college-school-section-heading"><span>${String(index + 1).padStart(2, "0")}</span><h3>${translated(section.title)}</h3></div><div class="college-school-groups">${section.groups.map((group) => `<section class="college-school-group"><h4>${translated(group.title)}</h4><ul>${group.schools.map((school) => `<li>${escapeHtml(Array.isArray(school) ? school[language === "zh" ? 0 : 1] : school)}</li>`).join("")}</ul></section>`).join("")}</div></section>`).join("")}
+    </section>` : "";
+    const servedUniversities = service.path === "admissions/graduate" ? `<section class="graduate-university-directory wrap" aria-labelledby="graduate-university-directory-title">
+      <div class="college-school-directory-heading">${eyebrow(pair("学生就读大学", "STUDENT UNIVERSITIES"))}<h2 id="graduate-university-directory-title">${pair("服务过的学生就读大学", "Universities Attended by Students We Have Served")}</h2><p>${pair("以下院校按学生就读地区整理；学校名称按所提供内容显示。", "Universities are grouped by student location; school names follow the supplied content.")}</p></div>
+      ${graduateUniversityDirectory.map((section, index) => `<section class="college-school-section"><div class="college-school-section-heading"><span>${String(index + 1).padStart(2, "0")}</span><h3>${translated(section.title)}</h3></div><div class="college-school-groups">${section.groups.map((group) => `<section class="college-school-group"><h4>${translated(group.title)}</h4><ul>${group.schools.map(([zh, en]) => `<li>${escapeHtml(language === "zh" ? zh : en)}</li>`).join("")}</ul></section>`).join("")}</div></section>`).join("")}
+    </section>` : "";
     return `${pageHero(translated(service.title), translated(service.description), translated(labels.services), "services")}
       <section class="page-body"><div class="wrap page-two-col"><article class="prose detail-copy">${eyebrow(translated(service.tag))}<h2>${translated(service.title)}</h2><p>${translated(service.intro)}</p><div class="inline-links">${routeLink("services", `${pair("返回服务总览", "All services")} <span aria-hidden="true">→</span>`, "text-link")}${routeLink("our-reach", `${translated(labels["our-reach"])} <span aria-hidden="true">→</span>`, "text-link")}</div></article>
       <aside class="page-aside detail-aside"><span class="aside-kicker">${pair("联系我们", "CONTACT")}</span><h3>${pair("聊聊孩子的下一步。", "Let's talk about the next step.")}</h3><p>${pair("不管现在处在哪个阶段——刚上初中，还是正在准备研究生申请——一次坦诚的沟通，往往能看清很多事情。", "Wherever your child is right now — just starting middle school, or preparing a graduate application — an honest conversation usually makes things much clearer.")}</p>${routeLink("contact", `${contactLabel()} ${arrow}`, "btn btn-dark")}<div class="aside-rule"></div>${routeLink("services", `${pair("查看全部服务", "View all services")} <span aria-hidden="true">→</span>`, "text-link")}</aside></div>
+      ${servedSchools}
+      ${servedUniversities}
       <div class="wrap detail-faq"><div>${eyebrow(pair("常见问题", "FAQ"))}<h2>${pair("常见问题解答。", "Questions you may have.")}</h2>${routeLink("faq", `${pair("查看全部问题", "View all questions")} <span aria-hidden="true">→</span>`, "text-link")}</div><div class="faq-list">${faqItems(detailFaqs)}</div></div>
       <div class="wrap related-services"><div class="related-heading"><div>${eyebrow(pair("其他服务", "MORE SERVICES"))}<h2>${pair("继续了解其他服务模块", "Explore other services")}</h2></div>${routeLink("services", `${pair("全部服务", "All services")} <span aria-hidden="true">→</span>`, "text-link")}</div><div class="related-grid">${related.map((item) => `<a href="${pathHref(item.path)}"><span>${item.number} / ${translated(item.tag)}</span><strong>${translated(item.title)}</strong><i aria-hidden="true">↗</i></a>`).join("")}</div></div></section>`;
   }
