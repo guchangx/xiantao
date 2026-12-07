@@ -138,6 +138,38 @@
     }
   ];
 
+  const transferAdmissionsService = {
+    path: "services/transfer-admissions",
+    tag: ["转学申请", "TRANSFER ADMISSIONS"],
+    title: ["转学申请", "Transfer Admissions"],
+    description: [
+      "为已在大学就读并希望转到更匹配院校的学生，提供策略清晰、细致负责的转学申请支持。",
+      "Transfer admissions for students already at college — new school, same standards of strategy and care."
+    ],
+    intro: [
+      "针对已在美国或海外大学就读、希望转到更匹配院校的学生，我们负责转学时间线规划、学分与课程对接评估、“为什么转学”文书主线，以及转学院校名单策略，并特别关注转学生与新生在规则、名额和截止日期上的差异。",
+      "For students already enrolled in a U.S. or overseas college who want a better fit, we manage the transfer timeline, credit and course-mapping review, transfer-specific essays (“why transfer” narrative), and school-list strategy — with attention to the different rules and deadlines that apply to transfer applicants versus first-year applicants."
+    ],
+    points: [
+      {
+        title: ["转学时间线", "TRANSFER TIMELINE"],
+        description: ["规划转学申请节奏，并留意适用于转学生的截止日期。", "Plan the transfer timeline with attention to transfer-applicant deadlines."]
+      },
+      {
+        title: ["学分与课程对接", "CREDIT & COURSE MAPPING"],
+        description: ["评估已有学分与课程对接情况，为转学规划提供依据。", "Review existing credits and course mapping as part of the transfer plan."]
+      },
+      {
+        title: ["“为什么转学”文书", "“WHY TRANSFER” ESSAYS"],
+        description: ["围绕转学申请的具体背景，梳理专属文书主线。", "Develop an essay narrative specific to the student's reasons for transferring."]
+      },
+      {
+        title: ["转学院校名单", "TRANSFER SCHOOL LIST"],
+        description: ["制定转学院校策略，并关注转学生与新生申请规则的差异。", "Build a transfer-specific school list, accounting for differences from first-year admissions."]
+      }
+    ]
+  };
+
   const collegeSchoolDirectory = [
     {
       title: ["服务过的国内学生就读高中", "HIGH SCHOOLS ATTENDED BY STUDENTS IN CHINA"],
@@ -719,7 +751,9 @@
     "services/partnerships": ["合作项目", "Partnerships"]
   };
   const currentPath = () => location.hash.startsWith("#/") ? location.hash.slice(2).replace(/\/+$/, "") : "";
-  const serviceFor = (path) => services.find((service) => service.path === path);
+  const serviceFor = (path) => path === transferAdmissionsService.path
+    ? transferAdmissionsService
+    : services.find((service) => service.path === path);
 
   function brand() {
     return `<span class="brand-mark"><img src="./xiantao_logo.jpg" alt=""></span><span class="brand-wordmark"><strong>仙桃教育</strong><small>XIANTAO, INC.</small></span>`;
@@ -828,7 +862,14 @@
   }
 
   function footer(path) {
-    const band = path === "contact" ? "" : `<section class="contact-band"><div class="wrap contact-band-inner"><div>${eyebrow(pair("联系我们", "CONTACT"))}<h2>${pair("聊聊孩子的下一步。", "Let's talk about the next step.")}</h2><p>${pair("不管现在处在哪个阶段——刚上初中，还是正在准备研究生申请——一次坦诚的沟通，往往能看清很多事情。告诉我们孩子现在的情况，我们会给出一个真实的判断。", "Wherever your child is right now — just starting middle school, or preparing a graduate application — an honest conversation usually makes things much clearer. Tell us where things stand, and we'll give you a straight assessment.")}</p></div>${routeLink("contact", `${contactLabel()} ${arrow}`, "btn btn-dark")}</div></section>`;
+    const isTransferPage = path === transferAdmissionsService.path;
+    const bandTitle = isTransferPage
+      ? pair("为下一段求学经历，重新找到合适的位置。", "Find a better fit for your next chapter.")
+      : pair("聊聊孩子的下一步。", "Let's talk about the next step.");
+    const bandDescription = isTransferPage
+      ? pair("分享目前的就读情况与希望转入的方向，进一步了解转学申请规划。", "Share your current college context and transfer goals to start a conversation about your application plan.")
+      : pair("不管现在处在哪个阶段——刚上初中，还是正在准备研究生申请——一次坦诚的沟通，往往能看清很多事情。告诉我们孩子现在的情况，我们会给出一个真实的判断。", "Wherever your child is right now — just starting middle school, or preparing a graduate application — an honest conversation usually makes things much clearer. Tell us where things stand, and we'll give you a straight assessment.");
+    const band = path === "contact" ? "" : `<section class="contact-band"><div class="wrap contact-band-inner"><div>${eyebrow(pair("联系我们", "CONTACT"))}<h2>${bandTitle}</h2><p>${bandDescription}</p></div>${routeLink("contact", `${contactLabel()} ${arrow}`, "btn btn-dark")}</div></section>`;
     return `${band}<footer class="site-footer"><div class="wrap"><div class="footer-top">
       <div class="footer-brand-block"><a class="footer-brand" href="#/" aria-label="${pair("仙桃教育首页", "XianTao homepage")}">${brand()}</a><p>${pair("纽约 · 上海双总部教育规划与升学咨询机构，服务中国及华裔美国家庭，覆盖中学至研究生阶段。", "A New York and Shanghai-Based Educational Planning and Admissions Consultancy serving Chinese and Chinese-American families from secondary school through graduate study.")}</p><div class="footer-motto">${pair("桃李赴山海，穗熟自成光", "<em>X</em>pand horizons, <em>T</em>ransform futures")}</div></div>
       <div class="footer-col"><h3>${translated(labels.services)}</h3>${services.map((service) => routeLink(service.path, translated(service.title))).join("")}</div>
@@ -934,6 +975,7 @@
   }
 
   function detailPage(service) {
+    const isTransferPage = service.path === transferAdmissionsService.path;
     const related = services.filter((item) => item.path !== service.path).slice(0, 3);
     const detailFaqs = service.path.startsWith("admissions/") ? [faqs[3], faqs[0]] : [faqs[0], faqs[2]];
     const servedSchools = service.path === "admissions/college" ? `<section class="college-school-directory wrap" aria-labelledby="college-school-directory-title">
@@ -944,11 +986,17 @@
       <div class="college-school-directory-heading">${eyebrow(pair("学生就读大学", "STUDENT UNIVERSITIES"))}<h2 id="graduate-university-directory-title">${pair("服务过的学生就读大学", "Universities Attended by Students We Have Served")}</h2><p>${pair("以下院校按学生就读地区整理；学校名称按所提供内容显示。", "Universities are grouped by student location; school names follow the supplied content.")}</p></div>
       ${graduateUniversityDirectory.map((section, index) => `<section class="college-school-section"><div class="college-school-section-heading"><span>${String(index + 1).padStart(2, "0")}</span><h3>${translated(section.title)}</h3></div><div class="college-school-groups">${section.groups.map((group) => `<section class="college-school-group"><h4>${translated(group.title)}</h4><ul>${group.schools.map(([zh, en]) => `<li>${escapeHtml(language === "zh" ? zh : en)}</li>`).join("")}</ul></section>`).join("")}</div></section>`).join("")}
     </section>` : "";
+    const transferRoadmap = service.path === transferAdmissionsService.path ? `<section class="transfer-roadmap wrap" aria-labelledby="transfer-roadmap-title">
+      <div class="transfer-roadmap-heading">${eyebrow(pair("转学申请规划", "TRANSFER ADMISSIONS PLANNING"))}<h2 id="transfer-roadmap-title">${pair("从转学目标，到清晰的申请路径。", "A clear path from transfer goals to application.")}</h2></div>
+      <div class="transfer-step-grid">${service.points.map((point, index) => `<article class="transfer-step"><span>${String(index + 1).padStart(2, "0")}</span><h3>${translated(point.title)}</h3><p>${translated(point.description)}</p></article>`).join("")}</div>
+      <p class="transfer-rule-note">${pair("转学生与新生的申请规则、名额和截止日期各有不同，规划时需分别关注。", "Transfer applicants and first-year applicants may face different rules, places available, and deadlines; these differences need attention during planning.")}</p>
+    </section>` : "";
     return `${pageHero(translated(service.title), translated(service.description), translated(labels.services), "services")}
       <section class="page-body"><div class="wrap page-two-col"><article class="prose detail-copy">${eyebrow(translated(service.tag))}<h2>${translated(service.title)}</h2><p>${translated(service.intro)}</p><div class="inline-links">${routeLink("services", `${pair("返回服务总览", "All services")} <span aria-hidden="true">→</span>`, "text-link")}${routeLink("our-reach", `${translated(labels["our-reach"])} <span aria-hidden="true">→</span>`, "text-link")}</div></article>
-      <aside class="page-aside detail-aside"><span class="aside-kicker">${pair("联系我们", "CONTACT")}</span><h3>${pair("聊聊孩子的下一步。", "Let's talk about the next step.")}</h3><p>${pair("不管现在处在哪个阶段——刚上初中，还是正在准备研究生申请——一次坦诚的沟通，往往能看清很多事情。", "Wherever your child is right now — just starting middle school, or preparing a graduate application — an honest conversation usually makes things much clearer.")}</p>${routeLink("contact", `${contactLabel()} ${arrow}`, "btn btn-dark")}<div class="aside-rule"></div>${routeLink("services", `${pair("查看全部服务", "View all services")} <span aria-hidden="true">→</span>`, "text-link")}</aside></div>
+      <aside class="page-aside detail-aside"><span class="aside-kicker">${pair("联系我们", "CONTACT")}</span><h3>${isTransferPage ? pair("为转学规划开启一次沟通。", "Start a conversation about your transfer plan.") : pair("聊聊孩子的下一步。", "Let's talk about the next step.")}</h3><p>${isTransferPage ? pair("分享目前的就读情况与希望转入的方向，进一步了解转学申请规划。", "Share your current college context and transfer goals to discuss your application plan.") : pair("不管现在处在哪个阶段——刚上初中，还是正在准备研究生申请——一次坦诚的沟通，往往能看清很多事情。", "Wherever your child is right now — just starting middle school, or preparing a graduate application — an honest conversation usually makes things much clearer.")}</p>${routeLink("contact", `${contactLabel()} ${arrow}`, "btn btn-dark")}<div class="aside-rule"></div>${routeLink("services", `${pair("查看全部服务", "View all services")} <span aria-hidden="true">→</span>`, "text-link")}</aside></div>
       ${servedSchools}
       ${servedUniversities}
+      ${transferRoadmap}
       <div class="wrap detail-faq"><div>${eyebrow(pair("常见问题", "FAQ"))}<h2>${pair("常见问题解答。", "Questions you may have.")}</h2>${routeLink("faq", `${pair("查看全部问题", "View all questions")} <span aria-hidden="true">→</span>`, "text-link")}</div><div class="faq-list">${faqItems(detailFaqs)}</div></div>
       <div class="wrap related-services"><div class="related-heading"><div>${eyebrow(pair("其他服务", "MORE SERVICES"))}<h2>${pair("继续了解其他服务模块", "Explore other services")}</h2></div>${routeLink("services", `${pair("全部服务", "All services")} <span aria-hidden="true">→</span>`, "text-link")}</div><div class="related-grid">${related.map((item) => `<a href="${pathHref(item.path)}"><span>${item.number} / ${translated(item.tag)}</span><strong>${translated(item.title)}</strong><i aria-hidden="true">↗</i></a>`).join("")}</div></div></section>`;
   }
