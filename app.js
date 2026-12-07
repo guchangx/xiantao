@@ -1,8 +1,7 @@
 (() => {
   "use strict";
 
-  // Replace with verified business email before launch (placeholder in doc: hello@xiantao.example).
-  const CONTACT_EMAIL = "";
+  const CONTACT_EMAIL = "xiantao647@gmail.com";
   const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
   const contactReady = emailPattern.test(CONTACT_EMAIL) && !/\.example$/i.test(CONTACT_EMAIL);
   if (CONTACT_EMAIL && !contactReady) {
@@ -390,8 +389,7 @@
     "": ["首页", "Home"], about: ["关于我们", "About"], services: ["服务项目", "Services"],
     teams: ["团队总览", "Explore All Teams"], team: ["顾问团队", "Counselors"],
     tutors: ["导师团队", "Tutors"], staff: ["员工团队", "Staff"],
-    philanthropy: ["公益项目", "Community Initiatives"], "philanthropy/pro-bono": ["公益升学咨询", "Pro Bono Counseling"],
-    press: ["新闻与媒体", "Press"], careers: ["加入我们", "Careers"],
+    careers: ["加入我们", "Careers"],
     "our-reach": ["我们的足迹", "Our Reach"], beliefs: ["我们的信念", "Our Beliefs"],
     faq: ["常见问题", "FAQ"], contact: ["联系我们", "Contact Us"],
     "admissions/college": ["本科申请", "College Admissions"], "admissions/g5-g11": ["G5–G11申请", "G5-G11 Admissions"],
@@ -418,7 +416,7 @@
   function header(path, menuOpen = false) {
     const navItem = (key, title = labels[key]) => `<a class="nav-link" href="${pathHref(key)}"${path === key ? ' aria-current="page"' : ""}>${translated(title)}</a>`;
     const isPathOrChild = (root) => path === root || path.startsWith(`${root}/`);
-    const aboutActive = ["about", "teams", "team", "tutors", "staff", "our-reach", "beliefs", "faq", "philanthropy", "press", "careers", "contact"].some(isPathOrChild) && !isPathOrChild("team");
+    const aboutActive = ["about", "teams", "team", "tutors", "staff", "our-reach", "beliefs", "faq", "careers", "contact"].some(isPathOrChild) && !isPathOrChild("team");
     const servicesActive = ["services", "admissions"].some(isPathOrChild) && !isPathOrChild("admissions/college");
     const resourcesActive = ["resources", "webinars"].some(isPathOrChild) && !isPathOrChild("webinars");
     const dropdown = (key, active, description, groups, image) => `<div class="nav-dropdown nav-item" data-dropdown="${key}"${active ? ' data-active="true"' : ""}>
@@ -448,16 +446,8 @@
         ]
       },
       {
-        title: ["公益项目", "COMMUNITY"],
-        entries: [
-          { path: "philanthropy", title: labels.philanthropy },
-          { path: "philanthropy/pro-bono", title: labels["philanthropy/pro-bono"] }
-        ]
-      },
-      {
         title: ["更多", "MORE"],
         entries: [
-          { path: "press", title: labels.press },
           { path: "careers", title: labels.careers },
           { path: "contact", title: labels.contact }
         ]
@@ -527,7 +517,7 @@
       <div class="footer-brand-block"><a class="footer-brand" href="#/" aria-label="${pair("仙桃教育首页", "XianTao homepage")}">${brand()}</a><p>${pair("纽约 · 上海双总部教育规划与升学咨询机构，服务中国及华裔美国家庭，覆盖中学至研究生阶段。", "A New York and Shanghai-Based Educational Planning and Admissions Consultancy serving Chinese and Chinese-American families from secondary school through graduate study.")}</p><div class="footer-motto">${pair("桃李赴山海，穗熟自成光", "<em>X</em>pand horizons, <em>T</em>ransform futures")}</div></div>
       <div class="footer-col"><h3>${translated(labels.services)}</h3>${services.map((service) => routeLink(service.path, translated(service.title))).join("")}</div>
       <div class="footer-col"><h3>${pair("核心模块", "MODULES")}</h3>${["about", "team", "our-reach", "beliefs", "faq", "contact"].map((key) => routeLink(key, translated(labels[key]))).join("")}</div>
-      <div class="footer-col footer-locations"><h3>${pair("双总部", "DUAL HEADQUARTERS")}</h3><p><strong>NEW YORK</strong><br>New York, NY, United States</p><p><strong>SHANGHAI</strong><br>Shanghai, China</p>${contactReady ? `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>` : routeLink("contact", pair("hello@xiantao.example（待核实邮箱）", "hello@xiantao.example (placeholder)"), "footer-pending")}</div>
+      <div class="footer-col footer-locations"><h3>${pair("双总部", "DUAL HEADQUARTERS")}</h3><p><strong>NEW YORK</strong><br>New York, NY, United States</p><p><strong>SHANGHAI</strong><br>Shanghai, China</p>${contactReady ? `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>` : routeLink("contact", pair("联系邮箱暂未开放", "Email contact is temporarily unavailable"), "footer-pending")}</div>
     </div><div class="footer-bottom"><span>© ${new Date().getFullYear()} XianTao, Inc.</span><span>${pair("仙桃教育 XianTao, Inc.｜纽约 · 上海｜教育规划与升学咨询", "XianTao, Inc. | New York · Shanghai | Educational Planning and Admissions Consultancy")}</span></div></div></footer>`;
   }
 
@@ -702,14 +692,14 @@
         </div>
       </div>
       <div class="field full"><label for="message">${pair("孩子现在的情况与想了解的内容", "Tell us where things stand")} <span aria-hidden="true">*</span></label><textarea id="message" name="message" maxlength="2000" placeholder="${pair("请简述孩子目前的年级、学校或目标阶段", "Share the student's current grade, school, or target stage")}" required></textarea></div>
-      <div class="form-action full"><button class="btn btn-dark" type="submit">${pair("提交咨询信息", "Submit consultation request")} ${arrow}</button><p>${contactReady ? pair("将在您的邮件应用中生成草稿，请核对后发送。", "Opens a draft in your email app for review.") : pair("当前为静态演示表单（真实联系邮箱待配置后启用直连发送）。", "Static preview form (awaiting verified CONTACT_EMAIL configuration before launch).")}</p></div><p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
+      <div class="form-action full"><button class="btn btn-dark" type="submit">${pair("提交咨询信息", "Submit consultation request")} ${arrow}</button><p>${contactReady ? pair("将在您的邮件应用中生成草稿，请核对后发送。", "Opens a draft in your email app for review.") : pair("联系邮箱暂不可用，请稍后再试。", "Email contact is temporarily unavailable. Please try again later.")}</p></div><p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
     </form>`;
   }
 
   function contactPage() {
     const emailDisplay = contactReady
       ? `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL} ${arrow}</a>`
-      : `<p>hello@xiantao.example <small style="opacity:.8">(${pair("占位，请替换为真实邮箱", "placeholder — replace with the real address")})</small></p>`;
+      : `<p>${pair("联系邮箱暂未开放", "Email contact is temporarily unavailable")}</p>`;
     return `${pageHero(pair("聊聊孩子的下一步。", "Let's talk about the next step."), pair("不管现在处在哪个阶段——刚上初中，还是正在准备研究生申请——一次坦诚的沟通，往往能看清很多事情。告诉我们孩子现在的情况，我们会给出一个真实的判断。", "Wherever your child is right now — just starting middle school, or preparing a graduate application — an honest conversation usually makes things much clearer. Tell us where things stand, and we'll give you a straight assessment."), translated(labels.contact))}
       <section class="page-body"><div class="wrap contact-layout"><aside class="contact-info"><span class="aside-kicker">${pair("我们的双总部", "OUR OFFICES")}</span><h2>${pair("纽约 · 上海<br>双总部协作。", "New York & Shanghai<br>Dual Headquarters.")}</h2><div class="contact-location"><span>01 / UNITED STATES</span><strong>${pair("纽约总部", "New York")}</strong><p>New York, NY, United States</p></div><div class="contact-location"><span>02 / CHINA</span><strong>${pair("上海总部", "Shanghai")}</strong><p>Shanghai, China</p></div><div class="contact-email"><span>${pair("邮箱与预约", "EMAIL & BOOKING")}</span>${emailDisplay}<p>${pair("预约方式：填写咨询表单，或直接致电预约面谈", "To book: fill in the consultation form, or call to schedule an in-person meeting")}</p></div></aside>${contactForm()}</div></section>`;
   }
@@ -814,8 +804,8 @@
       }
       if (!contactReady) {
         document.querySelector("#form-status").textContent = pair(
-          "已核验表单输入。当前官网处于静态演示阶段（邮箱为占位 hello@xiantao.example），待配置真实业务邮箱后即可直接发送咨询。",
-          "Form fields verified. The site is currently in static preview mode (placeholder email hello@xiantao.example); direct submission will activate once a verified email is configured."
+          "表单信息已核验，但联系邮箱暂不可用，请稍后再试或使用其他联系方式。",
+          "Form details are valid, but email contact is temporarily unavailable. Please try again later or use another contact method."
         );
         return;
       }
