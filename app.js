@@ -548,7 +548,7 @@
   // Chapter 9: By the Numbers (5 items)
   const numbers = [
     ["2008", "", "启动美国升学业务的年份", "Year our U.S. admissions practice began"],
-    ["80", "%", "美国申请者已就读于美、英、加、澳院校的比例", "Share of U.S. applicants already studying in the U.S., U.K., Canada, or Australia"],
+    ["100", "%", "专注高端升学，至今所有学员均被至少一所心仪学校录取", "To date, every student we have worked with has been admitted to at least one of their top-choice schools."],
     ["2", "", "双总部所在城市：纽约与上海", "Headquarters cities: New York and Shanghai"],
     ["5", "", "合作网络覆盖的国家：美、英、澳、新、加", "Countries in our partner network: U.S., U.K., Australia, New Zealand, Canada"],
     ["3", "", "覆盖三大课程体系：AP、IB、A-Level", "Three curricula covered: AP, IB, and A-Level"]
